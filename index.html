@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KidVenture – Community Child Activity Directory</title>
+
+    <!-- ===== Google Fonts ===== -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           Community Child Activity Directory — KidVenture
+           Student Project | LPU Themed
+           ============================================================ */
+
+        /* ---------- CSS Variables (LPU Theme) ---------- */
+        :root {
+            --lpu-orange:    #E8620A;
+            --lpu-dark:      #1A1A2E;
+            --lpu-navy:      #16213E;
+            --lpu-accent:    #F58634;
+            --lpu-light-bg:  #FFF7F0;
+            --lpu-white:     #FFFFFF;
+            --lpu-gray:      #6B7280;
+            --lpu-light-gray:#F3F4F6;
+            --lpu-green:     #10B981;
+            --lpu-red:       #EF4444;
+            --lpu-blue:      #3B82F6;
+            --lpu-yellow:    #F59E0B;
+            --shadow-sm:     0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md:     0 4px 14px rgba(0,0,0,0.1);
+            --shadow-lg:     0 10px 30px rgba(0,0,0,0.12);
+            --radius:        12px;
+            --radius-sm:     8px;
+            --transition:    all 0.3s ease;
+        }
+
+        /* ---------- Reset & Base ---------- */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--lpu-light-bg);
+            color: var(--lpu-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        button { cursor: pointer; font-family: inherit; }
+        img { max-width: 100%; }
+
+        /* ---------- Utility ---------- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--lpu-dark);
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--lpu-gray);
+            margin-bottom: 40px;
+            font-size: 1rem;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .badge-open   { background: #D1FAE5; color: #065F46; }
+        .badge-closed { background: #FEE2E2; color: #991B1B; }
+        .badge-full   { background: #FEF3C7; color: #92400E; }
+
+        /* ---------- Top Bar (LPU-style) ---------- */
+        .top-bar {
+            background: var(--lpu-dark);
+            color: #ccc;
+            font-size: 0.78rem;
+            padding: 8px 0;
+        }
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .top-bar a { color: var(--lpu-accent); }
+        .top-bar a:hover { text-decoration: underline; }
+
+        /* ---------- Navbar ---------- */
+        .navbar {
+            background: var(--lpu-white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--lpu-orange);
+        }
+        .logo i { font-size: 1.8rem; }
+        .logo span { color: var(--lpu-dark); }
+        .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.92rem;
+            color: var(--lpu-dark);
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--lpu-orange); }
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 100%; height: 3px;
+            border-radius: 2px;
+            background: var(--lpu-orange);
+        }
+        .nav-btn {
+            background: var(--lpu-orange);
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .nav-btn:hover { background: var(--lpu-accent); transform: translateY(-1px); }
+
+        /* Hamburger */
+        .hamburger { display: none; background: none; border: none; font-size: 1.5rem; color: var(--lpu-dark); }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            background: linear-gradient(135deg, var(--lpu-dark) 0%, var(--lpu-navy) 60%, var(--lpu-orange) 100%);
+            color: #fff;
+            padding: 90px 0 70px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(232,98,10,0.25) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .hero h1 span { color: var(--lpu-accent); }
+        .hero p {
+            font-size: 1.12rem;
+            max-width: 600px;
+            margin: 0 auto 36px;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        /* Hero Search Bar */
+        .hero-search {
+            max-width: 640px;
+            margin: 0 auto;
+            display: flex;
+            background: #fff;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+        .hero-search input {
+            flex: 1;
+            border: none;
+            padding: 16px 24px;
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--lpu-dark);
+            outline: none;
+        }
+        .hero-search button {
+            background: var(--lpu-orange);
+            color: #fff;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .hero-search button:hover { background: var(--lpu-accent); }
+
+        /* Hero Stats */
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 45px;
+            position: relative;
+        }
+        .hero-stats .stat h3 { font-size: 2rem; font-weight: 700; }
+        .hero-stats .stat p  { font-size: 0.85rem; opacity: 0.8; }
+
+        /* ---------- Filters Section ---------- */
+        .filters-section { padding: 40px 0 10px; }
+        .filters-bar {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: var(--lpu-white);
+            padding: 20px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+        }
+        .filter-group { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 150px; }
+        .filter-group label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--lpu-gray); letter-spacing: 0.5px; }
+        .filter-group select,
+        .filter-group input {
+            padding: 10px 14px;
+            border: 2px solid #E5E7EB;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--lpu-dark);
+            transition: var(--transition);
+            outline: none;
+            background: #fff;
+        }
+        .filter-group select:focus,
+        .filter-group input:focus { border-color: var(--lpu-orange); }
+        .filter-apply {
+            background: var(--lpu-orange);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 18px;
+            transition: var(--transition);
+        }
+        .filter-apply:hover { background: var(--lpu-accent); }
+        .filter-reset {
+            background: none;
+            border: 2px solid #E5E7EB;
+            padding: 12px 20px;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-top: 18px;
+            color: var(--lpu-gray);
+            transition: var(--transition);
+        }
+        .filter-reset:hover { border-color: var(--lpu-red); color: var(--lpu-red); }
+
+        /* ---------- Category Pills ---------- */
+        .categories { padding: 20px 0; }
+        .cat-pills { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+        .cat-pill {
+            display: flex; align-items: center; gap: 8px;
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 2px solid #E5E7EB;
+            background: #fff;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--lpu-dark);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .cat-pill:hover, .cat-pill.active {
+            border-color: var(--lpu-orange);
+            background: var(--lpu-orange);
+            color: #fff;
+        }
+        .cat-pill i { font-size: 1rem; }
+
+        /* ---------- Activity Cards Grid ---------- */
+        .activities { padding: 40px 0 60px; }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 28px;
+        }
+        .card {
+            background: var(--lpu-white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--lpu-navy), var(--lpu-orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card-img-placeholder {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: rgba(255,255,255,0.6);
+        }
+        .card-img-placeholder.img-art   { background: linear-gradient(135deg, #6366F1, #A855F7); }
+        .card-img-placeholder.img-sport { background: linear-gradient(135deg, #10B981, #34D399); }
+        .card-img-placeholder.img-music { background: linear-gradient(135deg, #F59E0B, #F97316); }
+        .card-img-placeholder.img-dance { background: linear-gradient(135deg, #EC4899, #F43F5E); }
+        .card-img-placeholder.img-edu   { background: linear-gradient(135deg, #3B82F6, #6366F1); }
+        .card-img-placeholder.img-code  { background: linear-gradient(135deg, #1A1A2E, #3B82F6); }
+        .card-img-placeholder.img-cook  { background: linear-gradient(135deg, #EF4444, #F97316); }
+        .card-img-placeholder.img-yoga  { background: linear-gradient(135deg, #10B981, #6366F1); }
+        .card-photo {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        .modal-header-img.modal-photo {
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .card-fav {
+            position: absolute;
+            top: 14px; right: 14px;
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            font-size: 1rem;
+            color: var(--lpu-gray);
+            display: flex; align-items: center; justify-content: center;
+            transition: var(--transition);
+        }
+        .card-fav:hover, .card-fav.liked { color: var(--lpu-red); }
+        .card-category-tag {
+            position: absolute;
+            top: 14px; left: 14px;
+            background: var(--lpu-orange);
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .card-body { padding: 20px; }
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--lpu-dark);
+        }
+        .card-provider {
+            font-size: 0.82rem;
+            color: var(--lpu-orange);
+            font-weight: 500;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+        .card-provider:hover { text-decoration: underline; }
+        .card-meta { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+        .card-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.84rem;
+            color: var(--lpu-gray);
+        }
+        .card-meta-row i { width: 16px; color: var(--lpu-orange); font-size: 0.9rem; }
+        .card-rating { display: flex; align-items: center; gap: 6px; margin-bottom: 14px; }
+        .card-stars { color: var(--lpu-yellow); font-size: 0.85rem; }
+        .card-rating-text { font-size: 0.8rem; color: var(--lpu-gray); }
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            border-top: 1px solid #F3F4F6;
+        }
+        .card-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--lpu-dark);
+        }
+        .card-price span {
+            font-size: 0.78rem;
+            font-weight: 400;
+            color: var(--lpu-gray);
+        }
+        .card-btn {
+            padding: 10px 22px;
+            border-radius: 30px;
+            border: none;
+            font-size: 0.84rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .card-btn-primary {
+            background: var(--lpu-orange);
+            color: #fff;
+        }
+        .card-btn-primary:hover { background: var(--lpu-accent); }
+        .card-btn-disabled {
+            background: #E5E7EB;
+            color: #9CA3AF;
+            cursor: not-allowed;
+        }
+
+        /* ---------- No Results ---------- */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            display: none;
+        }
+        .no-results i { font-size: 3rem; color: #D1D5DB; margin-bottom: 16px; }
+        .no-results h3 { font-size: 1.3rem; color: var(--lpu-dark); margin-bottom: 8px; }
+        .no-results p { color: var(--lpu-gray); }
+
+        /* ---------- Activity Detail Modal ---------- */
+        .modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal {
+            background: var(--lpu-white);
+            border-radius: var(--radius);
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+        .modal-close {
+            position: absolute; top: 16px; right: 16px;
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.1);
+            border: none;
+            font-size: 1.2rem;
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 10;
+            transition: var(--transition);
+        }
+        .modal-close:hover { background: rgba(0,0,0,0.3); }
+        .modal-header-img {
+            width: 100%; height: 220px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 4rem; color: rgba(255,255,255,0.5);
+        }
+        .modal-body { padding: 28px; }
+        .modal-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 4px; }
+        .modal-provider-link { color: var(--lpu-orange); font-weight: 500; font-size: 0.9rem; margin-bottom: 16px; display: inline-block; }
+        .modal-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 20px 0;
+        }
+        .modal-info-item {
+            display: flex; align-items: flex-start; gap: 10px;
+            padding: 12px;
+            background: var(--lpu-light-bg);
+            border-radius: var(--radius-sm);
+        }
+        .modal-info-item i { color: var(--lpu-orange); margin-top: 2px; }
+        .modal-info-item .info-label { font-size: 0.72rem; text-transform: uppercase; color: var(--lpu-gray); font-weight: 600; }
+        .modal-info-item .info-value { font-size: 0.92rem; font-weight: 500; }
+        .modal-desc { margin: 20px 0; color: #4B5563; font-size: 0.95rem; }
+        .modal-register-btn {
+            display: inline-block;
+            background: var(--lpu-orange);
+            color: #fff;
+            padding: 14px 36px;
+            border-radius: 30px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: var(--transition);
+            width: 100%;
+            text-align: center;
+        }
+        .modal-register-btn:hover { background: var(--lpu-accent); }
+
+        /* Reviews in Modal */
+        .reviews-section { margin-top: 28px; }
+        .reviews-section h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; }
+        .review-card {
+            padding: 16px;
+            background: var(--lpu-light-bg);
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+        }
+        .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .review-name { font-weight: 600; font-size: 0.9rem; }
+        .review-date { font-size: 0.75rem; color: var(--lpu-gray); }
+        .review-stars { color: var(--lpu-yellow); font-size: 0.8rem; margin-bottom: 6px; }
+        .review-text { font-size: 0.88rem; color: #4B5563; }
+
+        /* Add Review Form */
+        .add-review { margin-top: 20px; }
+        .add-review h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 12px; }
+        .review-form { display: flex; flex-direction: column; gap: 12px; }
+        .review-form input,
+        .review-form textarea {
+            padding: 12px 14px;
+            border: 2px solid #E5E7EB;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition);
+        }
+        .review-form input:focus,
+        .review-form textarea:focus { border-color: var(--lpu-orange); }
+        .review-form textarea { resize: vertical; min-height: 80px; }
+        .star-select { display: flex; gap: 6px; }
+        .star-select i {
+            font-size: 1.3rem;
+            color: #D1D5DB;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .star-select i.selected,
+        .star-select i:hover { color: var(--lpu-yellow); }
+        .submit-review-btn {
+            background: var(--lpu-dark);
+            color: #fff;
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            align-self: flex-start;
+        }
+        .submit-review-btn:hover { background: var(--lpu-navy); }
+
+        /* ---------- Provider Profile Modal ---------- */
+        .provider-modal .modal-body { text-align: center; }
+        .provider-avatar {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            background: var(--lpu-orange);
+            color: #fff;
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 14px;
+        }
+        .provider-name { font-size: 1.3rem; font-weight: 700; }
+        .provider-tag { color: var(--lpu-gray); font-size: 0.9rem; margin-bottom: 16px; }
+        .provider-stats { display: flex; justify-content: center; gap: 30px; margin: 16px 0; }
+        .provider-stats div { text-align: center; }
+        .provider-stats strong { display: block; font-size: 1.2rem; }
+        .provider-stats span { font-size: 0.78rem; color: var(--lpu-gray); }
+        .provider-bio { color: #4B5563; font-size: 0.92rem; margin: 16px 0; text-align: left; }
+        .provider-contact { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+        .provider-contact a {
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex; align-items: center; gap: 8px;
+            transition: var(--transition);
+        }
+        .provider-contact .pc-phone { background: #D1FAE5; color: #065F46; }
+        .provider-contact .pc-email { background: #DBEAFE; color: #1E40AF; }
+        .provider-contact .pc-web   { background: #FEF3C7; color: #92400E; }
+
+        /* ---------- Moderation Panel ---------- */
+        .mod-section { padding: 50px 0 60px; background: var(--lpu-white); }
+        .mod-panel {
+            background: var(--lpu-light-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+        .mod-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+        .mod-header h3 { font-size: 1.1rem; font-weight: 700; }
+        .mod-stat {
+            display: flex; gap: 16px;
+        }
+        .mod-stat span {
+            font-size: 0.82rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        .mod-stat .ms-pending { background: #FEF3C7; color: #92400E; }
+        .mod-stat .ms-approved { background: #D1FAE5; color: #065F46; }
+        .mod-stat .ms-flagged  { background: #FEE2E2; color: #991B1B; }
+        .mod-table { width: 100%; border-collapse: collapse; }
+        .mod-table th {
+            text-align: left;
+            padding: 12px 14px;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            color: var(--lpu-gray);
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #E5E7EB;
+        }
+        .mod-table td {
+            padding: 14px;
+            font-size: 0.88rem;
+            border-bottom: 1px solid #F3F4F6;
+            vertical-align: middle;
+        }
+        .mod-actions { display: flex; gap: 8px; }
+        .mod-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: none;
+            font-size: 0.78rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .mod-btn-approve { background: #D1FAE5; color: #065F46; }
+        .mod-btn-approve:hover { background: #10B981; color: #fff; }
+        .mod-btn-reject  { background: #FEE2E2; color: #991B1B; }
+        .mod-btn-reject:hover  { background: #EF4444; color: #fff; }
+        .mod-btn-view    { background: #DBEAFE; color: #1E40AF; }
+        .mod-btn-view:hover    { background: #3B82F6; color: #fff; }
+
+        /* ---------- Add Activity Section ---------- */
+        .add-activity-section { padding: 60px 0; }
+        .add-form-card {
+            background: var(--lpu-white);
+            border-radius: var(--radius);
+            padding: 36px;
+            box-shadow: var(--shadow-md);
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--lpu-dark); }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px 14px;
+            border: 2px solid #E5E7EB;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition);
+            background: #fff;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus { border-color: var(--lpu-orange); }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-submit {
+            margin-top: 24px;
+            background: var(--lpu-orange);
+            color: #fff;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: var(--transition);
+            width: 100%;
+        }
+        .form-submit:hover { background: var(--lpu-accent); }
+
+        /* ---------- Footer ---------- */
+        .footer {
+            background: var(--lpu-dark);
+            color: #ccc;
+            padding: 50px 0 0;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .footer-about .logo { margin-bottom: 14px; }
+        .footer-about p { font-size: 0.88rem; line-height: 1.7; }
+        .footer h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+        .footer ul { list-style: none; }
+        .footer ul li { margin-bottom: 10px; }
+        .footer ul a { font-size: 0.88rem; transition: var(--transition); }
+        .footer ul a:hover { color: var(--lpu-orange); }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            font-size: 0.82rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .footer-social { display: flex; gap: 14px; }
+        .footer-social a {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex; align-items: center; justify-content: center;
+            transition: var(--transition);
+        }
+        .footer-social a:hover { background: var(--lpu-orange); color: #fff; }
+
+        /* ---------- Notification Toast ---------- */
+        .toast {
+            position: fixed; bottom: 30px; right: 30px;
+            background: var(--lpu-dark);
+            color: #fff;
+            padding: 16px 24px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-lg);
+            font-size: 0.9rem;
+            display: flex; align-items: center; gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 9999;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast i { color: var(--lpu-green); font-size: 1.1rem; }
+
+        /* ---------- Scroll to Top ---------- */
+        .scroll-top {
+            position: fixed; bottom: 30px; left: 30px;
+            width: 45px; height: 45px;
+            border-radius: 50%;
+            background: var(--lpu-orange);
+            color: #fff;
+            border: none;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-md);
+            display: none;
+            align-items: center; justify-content: center;
+            transition: var(--transition);
+            z-index: 999;
+        }
+        .scroll-top.visible { display: flex; }
+        .scroll-top:hover { background: var(--lpu-accent); transform: translateY(-3px); }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .nav-links.mobile-open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%; left: 0; right: 0;
+                background: #fff;
+                padding: 20px;
+                box-shadow: var(--shadow-md);
+                z-index: 999;
+            }
+            .hero h1 { font-size: 2rem; }
+            .hero-stats { gap: 24px; }
+            .hero-stats .stat h3 { font-size: 1.4rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .modal-info-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .filters-bar { flex-direction: column; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.6rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero-stats { flex-direction: column; gap: 14px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== Top Bar ===== -->
+    <div class="top-bar">
+        <div class="container">
+            <span><i class="fas fa-graduation-cap"></i> Student Project — Lovely Professional University</span>
+            <span><i class="fas fa-phone"></i> Helpline: +91 1824-517000 | <a href="#">info@lpu.co.in</a></span>
+        </div>
+    </div>
+
+    <!-- ===== Navbar ===== -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-child-reaching"></i>
+                Kid<span>Venture</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#activities">Activities</a></li>
+                <li><a href="#add-activity">Add Activity</a></li>
+                <li><a href="#moderation">Moderation</a></li>
+                <li><button class="nav-btn" onclick="scrollToSection('add-activity')"><i class="fas fa-plus"></i> List Activity</button></li>
+            </ul>
+            <button class="hamburger" onclick="toggleMobile()"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- ===== Hero Section ===== -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Discover <span>Amazing Activities</span><br>For Your Children</h1>
+            <p>Find trustworthy local educational and recreational activities for kids — verified by community parents and moderated for safety.</p>
+            <div class="hero-search">
+                <input type="text" id="heroSearch" placeholder="Search activities, sports, classes..." oninput="handleSearch()">
+                <button onclick="handleSearch()"><i class="fas fa-search"></i> Search</button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><h3 id="statActivities">24</h3><p>Activities Listed</p></div>
+                <div class="stat"><h3>150+</h3><p>Happy Parents</p></div>
+                <div class="stat"><h3>18</h3><p>Verified Providers</p></div>
+                <div class="stat"><h3>4.8★</h3><p>Avg Rating</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Filters ===== -->
+    <section class="filters-section" id="filters">
+        <div class="container">
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <label>Category</label>
+                    <select id="filterCategory" onchange="applyFilters()">
+                        <option value="">All Categories</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Arts & Crafts">Arts &amp; Crafts</option>
+                        <option value="Music">Music</option>
+                        <option value="Dance">Dance</option>
+                        <option value="Education">Education</option>
+                        <option value="Coding">Coding &amp; Tech</option>
+                        <option value="Cooking">Cooking</option>
+                        <option value="Yoga & Wellness">Yoga &amp; Wellness</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Age Group</label>
+                    <select id="filterAge" onchange="applyFilters()">
+                        <option value="">All Ages</option>
+                        <option value="3-5">3 – 5 years</option>
+                        <option value="6-8">6 – 8 years</option>
+                        <option value="9-12">9 – 12 years</option>
+                        <option value="13-16">13 – 16 years</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Max Cost (₹)</label>
+                    <input type="number" id="filterCost" placeholder="e.g. 5000" oninput="applyFilters()">
+                </div>
+                <div class="filter-group">
+                    <label>Day</label>
+                    <select id="filterDay" onchange="applyFilters()">
+                        <option value="">Any Day</option>
+                        <option value="Mon">Monday</option>
+                        <option value="Tue">Tuesday</option>
+                        <option value="Wed">Wednesday</option>
+                        <option value="Thu">Thursday</option>
+                        <option value="Fri">Friday</option>
+                        <option value="Sat">Saturday</option>
+                        <option value="Sun">Sunday</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Status</label>
+                    <select id="filterStatus" onchange="applyFilters()">
+                        <option value="">All</option>
+                        <option value="Open">Open</option>
+                        <option value="Closed">Closed</option>
+                        <option value="Full">Full</option>
+                    </select>
+                </div>
+                <button class="filter-reset" onclick="resetFilters()"><i class="fas fa-redo"></i> Reset</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Category Pills ===== -->
+    <section class="categories">
+        <div class="container">
+            <div class="cat-pills">
+                <div class="cat-pill active" onclick="filterByCategory(this, '')"><i class="fas fa-th"></i> All</div>
+                <div class="cat-pill" onclick="filterByCategory(this, 'Sports')"><i class="fas fa-futbol"></i> Sports</div>
+                <div class="cat-pill" onclick="filterByCategory(this, 'Arts & Crafts')"><i class="fas fa-palette"></i> Arts &amp; Crafts</div>
+                <div class="cat-pill" onclick="filterByCategory(this, 'Music')"><i class="fas fa-music"></i> Music</div>
+                <div class="cat-pill" onclick="filterByCategory(this, 'Dance')"><i class="fas fa-person-dancing"></i> Dance</div>
+                <div class="cat-pill" onclick="filterByCategory(this, 'Education')"><i class="fas fa-book"></i> Education</div>
+                <div class="cat-pill" onclick="filterByCategory(this, 'Coding')"><i class="fas fa-code"></i> Coding</div>
+                <div class="cat-pill" onclick="filterByCategory(this, 'Cooking')"><i class="fas fa-utensils"></i> Cooking</div>
+                <div class="cat-pill" onclick="filterByCategory(this, 'Yoga & Wellness')"><i class="fas fa-spa"></i> Yoga</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Activities Grid ===== -->
+    <section class="activities" id="activities">
+        <div class="container">
+            <h2 class="section-title">Featured Activities</h2>
+            <p class="section-subtitle">Browse our curated list of child-friendly activities in your community</p>
+            <div class="cards-grid" id="cardsGrid">
+                <!-- Cards are rendered by JavaScript -->
+            </div>
+            <div class="no-results" id="noResults">
+                <i class="fas fa-search"></i>
+                <h3>No activities found</h3>
+                <p>Try adjusting your filters or search term.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Add Activity Section ===== -->
+    <section class="add-activity-section" id="add-activity">
+        <div class="container">
+            <h2 class="section-title">List a New Activity</h2>
+            <p class="section-subtitle">Are you an activity provider? Submit your activity for community review</p>
+            <div class="add-form-card">
+                <form id="addActivityForm" onsubmit="submitNewActivity(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Activity Name *</label>
+                            <input type="text" id="formName" placeholder="e.g. Junior Cricket Camp" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category *</label>
+                            <select id="formCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Arts & Crafts">Arts &amp; Crafts</option>
+                                <option value="Music">Music</option>
+                                <option value="Dance">Dance</option>
+                                <option value="Education">Education</option>
+                                <option value="Coding">Coding &amp; Tech</option>
+                                <option value="Cooking">Cooking</option>
+                                <option value="Yoga & Wellness">Yoga &amp; Wellness</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Age Range *</label>
+                            <select id="formAge" required>
+                                <option value="">Select Age Range</option>
+                                <option value="3-5">3 – 5 years</option>
+                                <option value="6-8">6 – 8 years</option>
+                                <option value="9-12">9 – 12 years</option>
+                                <option value="13-16">13 – 16 years</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Cost (₹ per month) *</label>
+                            <input type="number" id="formCost" placeholder="e.g. 2000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Schedule *</label>
+                            <input type="text" id="formSchedule" placeholder="e.g. Mon, Wed, Fri — 4:00 PM" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Location *</label>
+                            <input type="text" id="formLocation" placeholder="e.g. Sector 12, Jalandhar" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Provider Name *</label>
+                            <input type="text" id="formProvider" placeholder="e.g. Coach Rajesh" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Registration Link</label>
+                            <input type="url" id="formRegLink" placeholder="https://...">
+                        </div>
+                        <div class="form-group full">
+                            <label>Description *</label>
+                            <textarea id="formDesc" placeholder="Describe the activity, what children will learn, facilities available..." required></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="form-submit"><i class="fas fa-paper-plane"></i> Submit for Review</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Moderation Panel ===== -->
+    <section class="mod-section" id="moderation">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-shield-halved"></i> Moderation Panel</h2>
+            <p class="section-subtitle">Admin area — Review and approve activity listings &amp; user reviews</p>
+            <div class="mod-panel">
+                <div class="mod-header">
+                    <h3>Pending Submissions</h3>
+                    <div class="mod-stat">
+                        <span class="ms-pending" id="modPending">2 Pending</span>
+                        <span class="ms-approved" id="modApproved">6 Approved</span>
+                        <span class="ms-flagged" id="modFlagged">1 Flagged</span>
+                    </div>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table class="mod-table">
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Provider</th>
+                                <th>Submitted</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modTableBody">
+                            <tr>
+                                <td>Robotics Workshop</td>
+                                <td>TechKidz Academy</td>
+                                <td>07 Nov 2026</td>
+                                <td><span class="badge badge-full" style="background:#FEF3C7;color:#92400E;">Pending</span></td>
+                                <td>
+                                    <div class="mod-actions">
+                                        <button class="mod-btn mod-btn-approve" onclick="moderateAction(this,'approve')">Approve</button>
+                                        <button class="mod-btn mod-btn-reject" onclick="moderateAction(this,'reject')">Reject</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Pottery for Kids</td>
+                                <td>Clay Crafters</td>
+                                <td>06 Nov 2026</td>
+                                <td><span class="badge badge-full" style="background:#FEF3C7;color:#92400E;">Pending</span></td>
+                                <td>
+                                    <div class="mod-actions">
+                                        <button class="mod-btn mod-btn-approve" onclick="moderateAction(this,'approve')">Approve</button>
+                                        <button class="mod-btn mod-btn-reject" onclick="moderateAction(this,'reject')">Reject</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Suspicious Free Coaching</td>
+                                <td>Unknown Provider</td>
+                                <td>05 Nov 2026</td>
+                                <td><span class="badge badge-closed">Flagged</span></td>
+                                <td>
+                                    <div class="mod-actions">
+                                        <button class="mod-btn mod-btn-view" onclick="showToast('Review details opened')">Review</button>
+                                        <button class="mod-btn mod-btn-reject" onclick="moderateAction(this,'reject')">Remove</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Activity Detail Modal ===== -->
+    <div class="modal-overlay" id="activityModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('activityModal')"><i class="fas fa-times"></i></button>
+            <div class="modal-header-img" id="modalHeaderImg"></div>
+            <div class="modal-body">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <a class="modal-provider-link" id="modalProvider" onclick="openProviderModal()"></a>
+                <div class="modal-info-grid" id="modalInfoGrid"></div>
+                <p class="modal-desc" id="modalDesc"></p>
+                <button class="modal-register-btn" id="modalRegBtn">Register Now</button>
+
+                <!-- Reviews -->
+                <div class="reviews-section">
+                    <h3><i class="fas fa-star" style="color:var(--lpu-yellow);"></i> Reviews &amp; Ratings</h3>
+                    <div id="modalReviews"></div>
+
+                    <!-- Add review form -->
+                    <div class="add-review">
+                        <h4>Write a Review</h4>
+                        <div class="review-form">
+                            <input type="text" id="reviewName" placeholder="Your Name">
+                            <div>
+                                <label style="font-size:0.82rem;font-weight:600;">Your Rating:</label>
+                                <div class="star-select" id="starSelect">
+                                    <i class="fas fa-star" data-val="1" onclick="selectStar(1)"></i>
+                                    <i class="fas fa-star" data-val="2" onclick="selectStar(2)"></i>
+                                    <i class="fas fa-star" data-val="3" onclick="selectStar(3)"></i>
+                                    <i class="fas fa-star" data-val="4" onclick="selectStar(4)"></i>
+                                    <i class="fas fa-star" data-val="5" onclick="selectStar(5)"></i>
+                                </div>
+                            </div>
+                            <textarea id="reviewText" placeholder="Share your experience..."></textarea>
+                            <button class="submit-review-btn" onclick="submitReview()"><i class="fas fa-paper-plane"></i> Submit Review</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Provider Profile Modal ===== -->
+    <div class="modal-overlay" id="providerModal">
+        <div class="modal provider-modal" style="max-width:500px;">
+            <button class="modal-close" onclick="closeModal('providerModal')" style="color:var(--lpu-dark);"><i class="fas fa-times"></i></button>
+            <div class="modal-body" style="padding-top:40px;">
+                <div class="provider-avatar" id="provAvatar"></div>
+                <h2 class="provider-name" id="provName"></h2>
+                <p class="provider-tag" id="provTag"></p>
+                <div class="provider-stats">
+                    <div><strong id="provActivities">0</strong><span>Activities</span></div>
+                    <div><strong id="provRating">0</strong><span>Avg Rating</span></div>
+                    <div><strong id="provYears">0</strong><span>Years Exp.</span></div>
+                </div>
+                <p class="provider-bio" id="provBio"></p>
+                <div class="provider-contact">
+                    <a class="pc-phone"><i class="fas fa-phone"></i> <span id="provPhone"></span></a>
+                    <a class="pc-email"><i class="fas fa-envelope"></i> <span id="provEmail"></span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Toast ===== -->
+    <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Success!</span></div>
+
+    <!-- ===== Scroll-to-Top ===== -->
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0})"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="logo" style="color:#fff;">
+                        <i class="fas fa-child-reaching" style="color:var(--lpu-orange);"></i>
+                        Kid<span style="color:#fff;">Venture</span>
+                    </div>
+                    <p>Helping parents discover safe, educational, and fun activities for their children. Built with care as an LPU student project to empower communities.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#activities">Activities</a></li>
+                        <li><a href="#add-activity">Add Activity</a></li>
+                        <li><a href="#moderation">Moderation</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#" onclick="filterByCategory(null,'Sports')">Sports</a></li>
+                        <li><a href="#" onclick="filterByCategory(null,'Music')">Music</a></li>
+                        <li><a href="#" onclick="filterByCategory(null,'Dance')">Dance</a></li>
+                        <li><a href="#" onclick="filterByCategory(null,'Coding')">Coding &amp; Tech</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt" style="color:var(--lpu-orange);"></i> LPU, Phagwara, Punjab</li>
+                        <li><i class="fas fa-envelope" style="color:var(--lpu-orange);"></i> kidventure@lpu.in</li>
+                        <li><i class="fas fa-phone" style="color:var(--lpu-orange);"></i> +91 98765 43210</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 KidVenture — LPU Student Project. All rights reserved.</span>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ================================================================
+         JAVASCRIPT — Data, Rendering, Search, Filters, Reviews, Moderation
+         ================================================================ -->
+    <script>
+    /* ===== SAMPLE DATA (Activity Listings) ===== */
+    const activities = [
+        {
+            id: 1,
+            name: "Junior Cricket Academy",
+            category: "Sports",
+            age: "6-8",
+            ageLabel: "6 – 8 yrs",
+            cost: 1000,
+            schedule: "Mon, Wed, Fri — 4:00 PM to 5:30 PM",
+            days: ["Mon","Wed","Fri"],
+            location: "LPU Sports Complex, Phagwara",
+            provider: { name: "Coach Rajesh Sharma", initials: "RS", tag: "Certified Cricket Coach • 12 yrs exp", bio: "Former Ranji-level cricketer with a passion for training young talent. Focuses on building fundamentals, sportsmanship, and physical fitness in a fun environment.", phone: "+91 98765 10001", email: "rajesh.cricket@mail.com", activities: 3, rating: "4.8", years: 12 },
+            status: "Open",
+            regLink: "#",
+            imgClass: "img-sport",
+            icon: "fa-cricket-bat-ball",
+            photo: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=800&q=80",
+            rating: 4.8,
+            reviewCount: 56,
+            description: "Professional cricket coaching for young aspiring cricketers. Our program covers batting, bowling, fielding, and match strategy. Kids train on a professional ground with proper equipment. We also organize inter-academy tournaments monthly.",
+            reviews: [
+                { name: "Anita Verma", date: "02 Nov 2026", stars: 5, text: "My son absolutely loves the sessions. Coach Rajesh makes every kid feel special!" },
+                { name: "Mohit Gupta", date: "28 Oct 2026", stars: 4, text: "Great facilities and well-structured program. Only wish there were more weekend slots." }
+            ]
+        },
+        {
+            id: 2,
+            name: "Creative Art Studio",
+            category: "Arts & Crafts",
+            age: "3-5",
+            ageLabel: "3 – 10 yrs",
+            cost: 500,
+            schedule: "Tue, Thu — 10:00 AM to 11:30 AM",
+            days: ["Tue","Thu"],
+            location: "Block C, Model Town, Jalandhar",
+            provider: { name: "Ms. Priya Kaur", initials: "PK", tag: "Art Educator & Therapist • 8 yrs exp", bio: "Priya specialises in art therapy for young children. Her studio encourages creativity through painting, clay modelling, paper crafts, and more.", phone: "+91 98765 10002", email: "priya.arts@mail.com", activities: 2, rating: "4.7", years: 8 },
+            status: "Open",
+            regLink: "#",
+            imgClass: "img-art",
+            icon: "fa-palette",
+            photo: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=800&q=80",
+            rating: 4.7,
+            reviewCount: 38,
+            description: "A vibrant art studio where toddlers and young children explore colours, textures, and shapes. Activities include finger painting, clay modelling, collage making, and seasonal craft projects. All materials are non-toxic and child-safe.",
+            reviews: [
+                { name: "Simran Kaur", date: "01 Nov 2026", stars: 5, text: "My 4-year-old daughter comes home with the most beautiful crafts. Priya ma'am is wonderful!" },
+                { name: "Deepak Jain", date: "25 Oct 2026", stars: 5, text: "Safe environment, great creative outlet for kids. Highly recommend." }
+            ]
+        },
+        {
+            id: 3,
+            name: "Tabla & Vocals Gurukul",
+            category: "Music",
+            age: "9-12",
+            ageLabel: "9 – 16 yrs",
+            cost: 400,
+            schedule: "Sat, Sun — 9:00 AM to 10:30 AM",
+            days: ["Sat","Sun"],
+            location: "Guru Nanak Bhawan, Phagwara",
+            provider: { name: "Ustad Farooq Ali", initials: "FA", tag: "Classical Musician • 20 yrs exp", bio: "Ustad Farooq Ali is a renowned tabla master with performances across India. He teaches classical Indian music fundamentals to young learners in a traditional gurukul style.", phone: "+91 98765 10003", email: "farooq.music@mail.com", activities: 1, rating: "5.0", years: 20 },
+            status: "Open",
+            regLink: "#",
+            imgClass: "img-music",
+            icon: "fa-music",
+            photo: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80",
+            rating: 5.0,
+            reviewCount: 12,
+            description: "Traditional Indian music classes covering Tabla (percussion) and Hindustani vocals. Students learn ragas, taals, and classical compositions. Annual concerts and grading exams included. Instruments provided for beginners.",
+            reviews: [
+                { name: "Kavita Devi", date: "30 Oct 2026", stars: 5, text: "Ustad ji is incredibly talented and patient. My child learned tabla basics in just 3 months!" }
+            ]
+        },
+        {
+            id: 4,
+            name: "Bollywood Dance Fusion",
+            category: "Dance",
+            age: "6-8",
+            ageLabel: "6 – 10 yrs",
+            cost: 800,
+            schedule: "Mon, Wed — 5:00 PM to 6:00 PM",
+            days: ["Mon","Wed"],
+            location: "Dance Arena, Kapurthala Road",
+            provider: { name: "Neha Choudhary", initials: "NC", tag: "Professional Dancer & Choreographer • 10 yrs exp", bio: "Neha has choreographed for TV shows and stage productions. She blends Bollywood, contemporary, and folk dance styles to create engaging classes for children.", phone: "+91 98765 10004", email: "neha.dance@mail.com", activities: 2, rating: "4.8", years: 10 },
+            status: "Open",
+            regLink: "#",
+            imgClass: "img-dance",
+            icon: "fa-person-dancing",
+            photo: "https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=800&q=80",
+            rating: 4.6,
+            reviewCount: 15,
+            description: "High-energy dance classes mixing Bollywood hits with contemporary moves. Children learn coordination, rhythm, and performance skills. Quarterly stage shows where kids perform for parents. Costumes provided for performances.",
+            reviews: [
+                { name: "Ritu Malhotra", date: "03 Nov 2026", stars: 5, text: "Neha ma'am is amazing! My daughter's confidence has grown so much since joining." },
+                { name: "Pankaj Sharma", date: "20 Oct 2026", stars: 4, text: "Good choreography but the batch sizes could be smaller." }
+            ]
+        },
+        {
+            id: 5,
+            name: "Little Einsteins Science Club",
+            category: "Education",
+            age: "9-12",
+            ageLabel: "9 – 14 yrs",
+            cost: 1500,
+            schedule: "Sat — 2:00 PM to 4:00 PM",
+            days: ["Sat"],
+            location: "LPU Innovation Lab, Phagwara",
+            provider: { name: "Dr. Meena Iyer", initials: "MI", tag: "PhD Physics, Science Communicator • 15 yrs exp", bio: "Dr. Meena left her research career to inspire the next generation of scientists. Her hands-on workshops make complex science fun and accessible.", phone: "+91 98765 10005", email: "meena.science@mail.com", activities: 2, rating: "4.9", years: 15 },
+            status: "Full",
+            regLink: "#",
+            imgClass: "img-edu",
+            icon: "fa-flask",
+            photo: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80",
+            rating: 4.9,
+            reviewCount: 31,
+            description: "Hands-on science experiments and STEM activities. Kids explore physics, chemistry, biology, and electronics through safe, fun experiments. Monthly science fairs and project competitions. Lab coats and safety goggles provided.",
+            reviews: [
+                { name: "Vikram Batra", date: "05 Nov 2026", stars: 5, text: "The best science club in the area! My son looks forward to Saturdays now." },
+                { name: "Sonal Kapoor", date: "28 Oct 2026", stars: 5, text: "Dr. Meena explains things so well. Even I learned from the parent demo day!" }
+            ]
+        },
+        {
+            id: 6,
+            name: "Code Ninjas — Kids Programming",
+            category: "Coding",
+            age: "9-12",
+            ageLabel: "9 – 15 yrs",
+            cost: 1500,
+            schedule: "Tue, Thu — 5:00 PM to 6:30 PM",
+            days: ["Tue","Thu"],
+            location: "Tech Hub, GT Road, Phagwara",
+            provider: { name: "Aman Mehta", initials: "AM", tag: "Software Engineer & Educator • 7 yrs exp", bio: "Ex-Google engineer who pivoted to teaching kids programming. Uses Scratch, Python, and game development to make coding fun and intuitive for children.", phone: "+91 98765 10006", email: "aman.code@mail.com", activities: 3, rating: "4.8", years: 7 },
+            status: "Open",
+            regLink: "#",
+            imgClass: "img-code",
+            icon: "fa-laptop-code",
+            photo: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
+            rating: 4.8,
+            reviewCount: 22,
+            description: "Fun coding classes using Scratch and Python. Kids learn programming logic by building games, animations, and simple apps. We host hackathons for young coders every quarter. Laptops available in the lab.",
+            reviews: [
+                { name: "Rohit Agarwal", date: "04 Nov 2026", stars: 5, text: "My son built his first game in week 3! Aman sir makes coding exciting." },
+                { name: "Priyanka Das", date: "22 Oct 2026", stars: 4, text: "Excellent curriculum. Would love advanced-level batches too." }
+            ]
+        },
+        {
+            id: 7,
+            name: "Little Chef's Kitchen",
+            category: "Cooking",
+            age: "6-8",
+            ageLabel: "6 – 10 yrs",
+            cost: 600,
+            schedule: "Sun — 11:00 AM to 12:30 PM",
+            days: ["Sun"],
+            location: "Community Centre, Jalandhar",
+            provider: { name: "Chef Nandini Patel", initials: "NP", tag: "Professional Chef & Food Educator • 9 yrs exp", bio: "Chef Nandini worked at 5-star hotels before starting her passion project — teaching kids healthy cooking. She focuses on nutrition, safety, and creativity in the kitchen.", phone: "+91 98765 10007", email: "nandini.chef@mail.com", activities: 1, rating: "4.7", years: 9 },
+            status: "Open",
+            regLink: "#",
+            imgClass: "img-cook",
+            icon: "fa-utensils",
+            photo: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80",
+            rating: 4.7,
+            reviewCount: 19,
+            description: "Cooking workshops designed for kids! Children learn to prepare simple healthy snacks, understand nutrition, and practice kitchen safety. Each session produces a tasty dish they take home. All ingredients and aprons provided.",
+            reviews: [
+                { name: "Sanjay Kumar", date: "01 Nov 2026", stars: 5, text: "My kids now want to help in the kitchen at home! Nandini ma'am is brilliant." }
+            ]
+        },
+        {
+            id: 8,
+            name: "Kids Yoga & Mindfulness",
+            category: "Yoga & Wellness",
+            age: "3-5",
+            ageLabel: "3 – 10 yrs",
+            cost: 600,
+            schedule: "Mon, Wed, Fri — 7:00 AM to 7:45 AM",
+            days: ["Mon","Wed","Fri"],
+            location: "Green Park, Phagwara",
+            provider: { name: "Yogini Sunita Devi", initials: "SD", tag: "Certified Yoga Instructor • 14 yrs exp", bio: "Sunita Devi has trained over 500 children in yoga and mindfulness techniques. Her outdoor sessions in the park combine gentle asanas with breathing exercises tailored for young children.", phone: "+91 98765 10008", email: "sunita.yoga@mail.com", activities: 2, rating: "4.9", years: 14 },
+            status: "Open",
+            regLink: "#",
+            imgClass: "img-yoga",
+            icon: "fa-spa",
+            photo: "https://images.unsplash.com/photo-1599447421416-3414500d18a5?auto=format&fit=crop&w=800&q=80",
+            rating: 4.9,
+            reviewCount: 16,
+            description: "Gentle yoga and mindfulness sessions for toddlers and young children in a beautiful park setting. Kids learn simple asanas, breathing exercises, and meditation techniques through playful activities and storytelling. Yoga mats provided.",
+            reviews: [
+                { name: "Lakshmi Rajan", date: "06 Nov 2026", stars: 5, text: "My 4-year-old sleeps so much better since starting yoga classes. Peaceful and wonderful." },
+                { name: "Aarti Singh", date: "31 Oct 2026", stars: 5, text: "Sunita ji has a magical way with children. Highly recommended!" }
+            ]
+        },
+        {
+            id: 9,
+            name: "Swimming Splash — Beginner",
+            category: "Sports",
+            age: "6-8",
+            ageLabel: "6 – 16 yrs",
+            cost: 1000,
+            schedule: "Tue, Thu, Sat — 6:00 AM to 7:00 AM",
+            days: ["Tue","Thu","Sat"],
+            location: "Aqua Sports Club, Jalandhar",
+            provider: { name: "Coach Ravi Thakur", initials: "RT", tag: "National-level Swimmer & Trainer • 11 yrs exp", bio: "Coach Ravi represented India in Asian Games and now trains young swimmers. Focuses on water safety, stroke technique, and building confidence in water.", phone: "+91 98765 10009", email: "ravi.swim@mail.com", activities: 2, rating: "4.8", years: 11 },
+            status: "Closed",
+            regLink: "#",
+            imgClass: "img-sport",
+            icon: "fa-person-swimming",
+            photo: "https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=800&q=80",
+            photoPosition: "center 58%",
+            rating: 4.8,
+            reviewCount: 20,
+            description: "Learn-to-swim program for beginners. Kids are taught water safety, floating, and basic strokes in a heated, child-safe pool. Small batches of 6 students ensure personal attention. Life jackets provided for initial sessions.",
+            reviews: [
+                { name: "Kiran Bhalla", date: "04 Nov 2026", stars: 5, text: "Coach Ravi is patient and professional. My daughter overcame her fear of water!" },
+                { name: "Ajay Puri", date: "30 Oct 2026", stars: 4, text: "Great coaching, but the morning timing is tough for working parents." }
+            ]
+        },
+        {
+            id: 10,
+            name: "Kathak Classical Dance",
+            category: "Dance",
+            age: "9-12",
+            ageLabel: "9 – 12 yrs",
+            cost: 500,
+            schedule: "Wed, Fri — 4:30 PM to 5:30 PM",
+            days: ["Wed","Fri"],
+            location: "Nritya Kala Mandir, Phagwara",
+            provider: { name: "Guru Padmini Devi", initials: "PD", tag: "Kathak Guru & Performer • 25 yrs exp", bio: "Guru Padmini Devi is an acclaimed Kathak dancer who has performed at international festivals. She provides graded Kathak training from beginner to advanced with annual arangetram (debut performances).", phone: "+91 98765 10010", email: "padmini.kathak@mail.com", activities: 1, rating: "5.0", years: 25 },
+            status: "Open",
+            regLink: "#",
+            imgClass: "img-dance",
+            icon: "fa-person-dancing",
+            photo: "https://images.unsplash.com/photo-1508807526345-15e9b5f4eaff?auto=format&fit=crop&w=800&q=80",
+            rating: 5.0,
+            reviewCount: 28,
+            description: "Traditional Kathak dance training in a classic gurukul style. Students learn footwork (tatkar), hand gestures (mudras), expressions (abhinaya), and full compositions. Annual stage performances and exam certifications included.",
+            reviews: [
+                { name: "Meera Bose", date: "02 Nov 2026", stars: 5, text: "Guru Padmini ji is a treasure. My daughter's arangetram was breathtaking!" }
+            ]
+        },
+        {
+            id: 11,
+            name: "Teen Coding Bootcamp — Python & AI",
+            category: "Coding",
+            age: "13-16",
+            ageLabel: "13 – 16 yrs",
+            cost: 1500,
+            schedule: "Sat, Sun — 10:00 AM to 12:00 PM",
+            days: ["Sat","Sun"],
+            location: "LPU Computer Lab, Phagwara",
+            provider: { name: "Aman Mehta", initials: "AM", tag: "Software Engineer & Educator • 7 yrs exp", bio: "Ex-Google engineer who pivoted to teaching kids programming. Uses Scratch, Python, and game development to make coding fun and intuitive for children.", phone: "+91 98765 10006", email: "aman.code@mail.com", activities: 3, rating: "4.8", years: 7 },
+            status: "Open",
+            regLink: "#",
+            imgClass: "img-code",
+            icon: "fa-robot",
+            photo: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=80",
+            rating: 4.7,
+            reviewCount: 15,
+            description: "Advanced coding bootcamp for teenagers. Students learn Python programming, basic AI/ML concepts, web development, and build real projects. Includes career guidance sessions and industry guest lectures. Laptops provided in lab.",
+            reviews: [
+                { name: "Rahul Menon", date: "06 Nov 2026", stars: 5, text: "My 14-year-old built a chatbot! Incredible course content and Aman sir is the best!" }
+            ]
+        },
+        {
+            id: 12,
+            name: "Football Skills Academy",
+            category: "Sports",
+            age: "9-12",
+            ageLabel: "9 – 16 yrs",
+            cost: 400,
+            schedule: "Mon, Wed, Fri — 5:30 PM to 7:00 PM",
+            days: ["Mon","Wed","Fri"],
+            location: "LPU Football Ground, Phagwara",
+            provider: { name: "Coach Sunil Chhetri Jr.", initials: "SC", tag: "AFC Licensed Coach • 8 yrs exp", bio: "Sunil trained under AFC coaches and runs grassroots football programs. His academy has produced district-level players and focuses on teamwork, fitness, and skill development.", phone: "+91 98765 10011", email: "sunil.football@mail.com", activities: 1, rating: "4.6", years: 8 },
+            status: "Open",
+            regLink: "#",
+            imgClass: "img-sport",
+            icon: "fa-futbol",
+            photo: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=80",
+            rating: 4.6,
+            reviewCount: 73,
+            description: "Grassroots football training covering dribbling, passing, shooting, and game tactics. Regular friendly matches and tournaments. All positions coached. Shin guards and training bibs provided.",
+            reviews: [
+                { name: "Irfan Khan", date: "03 Nov 2026", stars: 5, text: "Best football coaching in Phagwara. My son's team won the district cup!" },
+                { name: "Geeta Nair", date: "27 Oct 2026", stars: 4, text: "Good coaching. The ground could use better maintenance though." }
+            ]
+        }
+    ];
+
+    /* ===== GLOBAL STATE ===== */
+    let currentActivityId = null;
+    let selectedStars = 0;
+
+    /* ===== RENDER CARDS ===== */
+    function showImageFallback(image, imgClass, icon) {
+        const placeholder = document.createElement('div');
+        placeholder.className = `card-img-placeholder ${imgClass}`;
+        const iconElement = document.createElement('i');
+        iconElement.className = `fas ${icon}`;
+        placeholder.appendChild(iconElement);
+        image.replaceWith(placeholder);
+    }
+
+    function renderCards(data) {
+        const grid = document.getElementById('cardsGrid');
+        const noResults = document.getElementById('noResults');
+
+        if (data.length === 0) {
+            grid.innerHTML = '';
+            noResults.style.display = 'block';
+            return;
+        }
+        noResults.style.display = 'none';
+
+        grid.innerHTML = data.map(a => `
+            <div class="card" data-id="${a.id}">
+                ${a.photo
+                    ? `<img class="card-photo" src="${a.photo}" alt="${a.name}" title="${a.name}" loading="lazy" referrerpolicy="no-referrer" style="object-position:${a.photoPosition || 'center'}" onerror="showImageFallback(this, '${a.imgClass}', '${a.icon}')">`
+                    : `<div class="card-img-placeholder ${a.imgClass}"><i class="fas ${a.icon}"></i></div>`}
+                <button class="card-fav" onclick="toggleFav(this, event)" title="Save to favourites">
+                    <i class="far fa-heart"></i>
+                </button>
+                <span class="card-category-tag">${a.category}</span>
+                <div class="card-body" onclick="openActivityModal(${a.id})">
+                    <h3 class="card-title">${a.name}</h3>
+                    <p class="card-provider" onclick="event.stopPropagation(); currentActivityId=${a.id}; openProviderModal();">
+                        <i class="fas fa-user-check"></i> ${a.provider.name}
+                    </p>
+                    <div class="card-meta">
+                        <div class="card-meta-row"><i class="fas fa-child"></i> Age: ${a.ageLabel}</div>
+                        <div class="card-meta-row"><i class="fas fa-calendar-days"></i> ${a.schedule}</div>
+                        <div class="card-meta-row"><i class="fas fa-location-dot"></i> ${a.location}</div>
+                    </div>
+                    <div class="card-rating">
+                        <span class="card-stars">${renderStars(a.rating)}</span>
+                        <span class="card-rating-text">${a.rating} (${a.reviewCount} reviews)</span>
+                    </div>
+                    <div class="card-footer">
+                        <div class="card-price">₹${a.cost.toLocaleString('en-IN')} <span>/month</span></div>
+                        ${a.status === 'Open'
+                            ? `<span class="badge badge-open">Open</span>`
+                            : a.status === 'Full'
+                            ? `<span class="badge badge-full">Full</span>`
+                            : `<span class="badge badge-closed">Closed</span>`}
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    /* ===== RENDER STARS ===== */
+    function renderStars(rating) {
+        let s = '';
+        for (let i = 1; i <= 5; i++) {
+            if (i <= Math.floor(rating)) s += '<i class="fas fa-star"></i>';
+            else if (i - 0.5 <= rating) s += '<i class="fas fa-star-half-alt"></i>';
+            else s += '<i class="far fa-star"></i>';
+        }
+        return s;
+    }
+
+    /* ===== SEARCH ===== */
+    function handleSearch() {
+        const q = document.getElementById('heroSearch').value.toLowerCase().trim();
+        applyFilters(q);
+    }
+
+    /* ===== FILTERS ===== */
+    function applyFilters(searchQuery) {
+        const q = searchQuery !== undefined ? searchQuery : document.getElementById('heroSearch').value.toLowerCase().trim();
+        const cat = document.getElementById('filterCategory').value;
+        const age = document.getElementById('filterAge').value;
+        const maxCost = document.getElementById('filterCost').value;
+        const day = document.getElementById('filterDay').value;
+        const status = document.getElementById('filterStatus').value;
+
+        let filtered = activities.filter(a => {
+            if (q && !a.name.toLowerCase().includes(q) && !a.category.toLowerCase().includes(q) && !a.provider.name.toLowerCase().includes(q) && !a.location.toLowerCase().includes(q)) return false;
+            if (cat && a.category !== cat) return false;
+            if (age && a.age !== age) return false;
+            if (maxCost && a.cost > parseInt(maxCost)) return false;
+            if (day && !a.days.includes(day)) return false;
+            if (status && a.status !== status) return false;
+            return true;
+        });
+        renderCards(filtered);
+    }
+
+    function resetFilters() {
+        document.getElementById('filterCategory').value = '';
+        document.getElementById('filterAge').value = '';
+        document.getElementById('filterCost').value = '';
+        document.getElementById('filterDay').value = '';
+        document.getElementById('filterStatus').value = '';
+        document.getElementById('heroSearch').value = '';
+        // Reset category pills
+        document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+        document.querySelector('.cat-pill').classList.add('active');
+        renderCards(activities);
+    }
+
+    function filterByCategory(el, cat) {
+        document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+        if (el) el.classList.add('active');
+        document.getElementById('filterCategory').value = cat;
+        applyFilters();
+    }
+
+    /* ===== FAVOURITE TOGGLE ===== */
+    function toggleFav(btn, event) {
+        event.stopPropagation();
+        btn.classList.toggle('liked');
+        const icon = btn.querySelector('i');
+        if (btn.classList.contains('liked')) {
+            icon.classList.remove('far');
+            icon.classList.add('fas');
+            showToast('Added to favourites ❤️');
+        } else {
+            icon.classList.remove('fas');
+            icon.classList.add('far');
+            showToast('Removed from favourites');
+        }
+    }
+
+    /* ===== ACTIVITY DETAIL MODAL ===== */
+    function openActivityModal(id) {
+        const a = activities.find(x => x.id === id);
+        if (!a) return;
+        currentActivityId = id;
+
+        const modalHeader = document.getElementById('modalHeaderImg');
+        modalHeader.className = `modal-header-img ${a.photo ? 'modal-photo' : a.imgClass}`;
+        if (a.photo) {
+            modalHeader.style.backgroundImage = `linear-gradient(rgba(26,26,46,0.18), rgba(26,26,46,0.18)), url('${a.photo}')`;
+            modalHeader.style.backgroundPosition = a.photoPosition || 'center';
+            modalHeader.innerHTML = '';
+        } else {
+            modalHeader.style.backgroundImage = '';
+            modalHeader.innerHTML = `<i class="fas ${a.icon}"></i>`;
+        }
+        document.getElementById('modalTitle').textContent = a.name;
+        document.getElementById('modalProvider').innerHTML = `<i class="fas fa-user-check"></i> ${a.provider.name}`;
+        document.getElementById('modalDesc').textContent = a.description;
+
+        // Info grid
+        document.getElementById('modalInfoGrid').innerHTML = `
+            <div class="modal-info-item"><i class="fas fa-child"></i><div><div class="info-label">Age Range</div><div class="info-value">${a.ageLabel}</div></div></div>
+            <div class="modal-info-item"><i class="fas fa-indian-rupee-sign"></i><div><div class="info-label">Cost</div><div class="info-value">₹${a.cost.toLocaleString('en-IN')} /month</div></div></div>
+            <div class="modal-info-item"><i class="fas fa-calendar-days"></i><div><div class="info-label">Schedule</div><div class="info-value">${a.schedule}</div></div></div>
+            <div class="modal-info-item"><i class="fas fa-location-dot"></i><div><div class="info-label">Location</div><div class="info-value">${a.location}</div></div></div>
+            <div class="modal-info-item"><i class="fas fa-star" style="color:var(--lpu-yellow);"></i><div><div class="info-label">Rating</div><div class="info-value">${a.rating} / 5 (${a.reviewCount} reviews)</div></div></div>
+            <div class="modal-info-item"><i class="fas fa-circle-check" style="color:${a.status==='Open'?'var(--lpu-green)':a.status==='Full'?'var(--lpu-yellow)':'var(--lpu-red)'};"></i><div><div class="info-label">Status</div><div class="info-value">${a.status === 'Open' ? 'Open for Registration' : a.status === 'Full' ? 'Batch Full — Waitlist Available' : 'Registration Closed'}</div></div></div>
+        `;
+
+        // Register button
+        const regBtn = document.getElementById('modalRegBtn');
+        if (a.status === 'Open') {
+            regBtn.textContent = '✅ Register Now';
+            regBtn.className = 'modal-register-btn';
+            regBtn.onclick = () => { showToast('Registration link opened! 🎉'); };
+        } else if (a.status === 'Full') {
+            regBtn.textContent = '⏳ Join Waitlist';
+            regBtn.className = 'modal-register-btn';
+            regBtn.style.background = 'var(--lpu-yellow)';
+            regBtn.onclick = () => { showToast('Added to waitlist!'); };
+        } else {
+            regBtn.textContent = '🔒 Registration Closed';
+            regBtn.className = 'modal-register-btn';
+            regBtn.style.background = '#9CA3AF';
+            regBtn.onclick = null;
+        }
+
+        // Reviews
+        renderReviews(a);
+
+        // Reset review form
+        selectedStars = 0;
+        document.querySelectorAll('#starSelect i').forEach(s => s.classList.remove('selected'));
+
+        document.getElementById('activityModal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function renderReviews(a) {
+        const container = document.getElementById('modalReviews');
+        container.innerHTML = a.reviews.map(r => `
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="review-name"><i class="fas fa-user-circle"></i> ${r.name}</span>
+                    <span class="review-date">${r.date}</span>
+                </div>
+                <div class="review-stars">${renderStars(r.stars)}</div>
+                <p class="review-text">${r.text}</p>
+            </div>
+        `).join('');
+    }
+
+    /* ===== STAR SELECT (Review Form) ===== */
+    function selectStar(val) {
+        selectedStars = val;
+        document.querySelectorAll('#starSelect i').forEach(s => {
+            s.classList.toggle('selected', parseInt(s.dataset.val) <= val);
+        });
+    }
+
+    /* ===== SUBMIT REVIEW ===== */
+    function submitReview() {
+        const name = document.getElementById('reviewName').value.trim();
+        const text = document.getElementById('reviewText').value.trim();
+        if (!name || !text || selectedStars === 0) {
+            showToast('Please fill all review fields and select a rating ⚠️');
+            return;
+        }
+        const a = activities.find(x => x.id === currentActivityId);
+        if (!a) return;
+
+        const today = new Date();
+        const dateStr = today.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+
+        a.reviews.unshift({ name, date: dateStr, stars: selectedStars, text });
+        a.reviewCount++;
+        // Recalculate rating
+        const totalStars = a.reviews.reduce((sum, r) => sum + r.stars, 0);
+        a.rating = parseFloat((totalStars / a.reviews.length).toFixed(1));
+
+        renderReviews(a);
+        renderCards(activities); // Update card ratings
+
+        // Clear form
+        document.getElementById('reviewName').value = '';
+        document.getElementById('reviewText').value = '';
+        selectedStars = 0;
+        document.querySelectorAll('#starSelect i').forEach(s => s.classList.remove('selected'));
+
+        showToast('Review submitted successfully! ✅');
+    }
+
+    /* ===== PROVIDER PROFILE MODAL ===== */
+    function openProviderModal() {
+        const a = activities.find(x => x.id === currentActivityId);
+        if (!a) return;
+        const p = a.provider;
+
+        document.getElementById('provAvatar').textContent = p.initials;
+        document.getElementById('provName').textContent = p.name;
+        document.getElementById('provTag').textContent = p.tag;
+        document.getElementById('provActivities').textContent = p.activities;
+        document.getElementById('provRating').textContent = p.rating;
+        document.getElementById('provYears').textContent = p.years;
+        document.getElementById('provBio').textContent = p.bio;
+        document.getElementById('provPhone').textContent = p.phone;
+        document.getElementById('provEmail').textContent = p.email;
+
+        document.getElementById('providerModal').classList.add('open');
+    }
+
+    /* ===== CLOSE MODAL ===== */
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+        if (!document.querySelector('.modal-overlay.open')) {
+            document.body.style.overflow = '';
+        }
+    }
+
+    /* ===== MODERATION ACTIONS ===== */
+    function moderateAction(btn, action) {
+        const row = btn.closest('tr');
+        const name = row.querySelector('td').textContent;
+        if (action === 'approve') {
+            row.querySelector('.badge').textContent = 'Approved';
+            row.querySelector('.badge').className = 'badge badge-open';
+            row.querySelector('.mod-actions').innerHTML = '<span style="color:var(--lpu-green);font-weight:600;font-size:0.85rem;"><i class="fas fa-check-circle"></i> Approved</span>';
+            showToast(`"${name}" has been approved ✅`);
+        } else {
+            row.style.opacity = '0.4';
+            row.style.textDecoration = 'line-through';
+            row.querySelector('.mod-actions').innerHTML = '<span style="color:var(--lpu-red);font-weight:600;font-size:0.85rem;"><i class="fas fa-ban"></i> Rejected</span>';
+            showToast(`"${name}" has been rejected ❌`);
+        }
+    }
+
+    /* ===== SUBMIT NEW ACTIVITY ===== */
+    function submitNewActivity(e) {
+        e.preventDefault();
+        const name = document.getElementById('formName').value;
+        const provider = document.getElementById('formProvider').value;
+
+        // Add to moderation table
+        const tbody = document.getElementById('modTableBody');
+        const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const newRow = document.createElement('tr');
+        newRow.innerHTML = `
+            <td>${name}</td>
+            <td>${provider}</td>
+            <td>${today}</td>
+            <td><span class="badge badge-full" style="background:#FEF3C7;color:#92400E;">Pending</span></td>
+            <td>
+                <div class="mod-actions">
+                    <button class="mod-btn mod-btn-approve" onclick="moderateAction(this,'approve')">Approve</button>
+                    <button class="mod-btn mod-btn-reject" onclick="moderateAction(this,'reject')">Reject</button>
+                </div>
+            </td>
+        `;
+        tbody.insertBefore(newRow, tbody.firstChild);
+
+        // Reset form
+        document.getElementById('addActivityForm').reset();
+        showToast(`"${name}" submitted for review! 🎉`);
+
+        // Scroll to moderation
+        setTimeout(() => scrollToSection('moderation'), 500);
+    }
+
+    /* ===== TOAST NOTIFICATION ===== */
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMsg').textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    /* ===== SCROLL TO SECTION ===== */
+    function scrollToSection(id) {
+        document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* ===== MOBILE NAV TOGGLE ===== */
+    function toggleMobile() {
+        document.getElementById('navLinks').classList.toggle('mobile-open');
+    }
+
+    /* ===== SCROLL-TO-TOP BUTTON ===== */
+    window.addEventListener('scroll', () => {
+        const btn = document.getElementById('scrollTop');
+        if (window.scrollY > 500) btn.classList.add('visible');
+        else btn.classList.remove('visible');
+    });
+
+    /* ===== ACTIVE NAV LINK HIGHLIGHTING ===== */
+    window.addEventListener('scroll', () => {
+        const sections = ['home', 'activities', 'add-activity', 'moderation'];
+        let current = '';
+        sections.forEach(id => {
+            const el = document.getElementById(id);
+            if (el && el.getBoundingClientRect().top <= 200) current = id;
+        });
+        document.querySelectorAll('.nav-links a').forEach(a => {
+            a.classList.remove('active');
+            if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+        });
+    });
+
+    /* ===== CLOSE MODAL ON OVERLAY CLICK ===== */
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+        });
+    });
+
+    /* ===== INITIAL RENDER ===== */
+    document.addEventListener('DOMContentLoaded', () => {
+        renderCards(activities);
+        document.getElementById('statActivities').textContent = activities.length;
+    });
+    </script>
+
+</body>
+</html>
